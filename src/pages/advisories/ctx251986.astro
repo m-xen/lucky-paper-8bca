@@ -1,0 +1,200 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+
+const title = 'CVE-2019-11634 - Remote Code Execution Vulnerability in Citrix Workspace app and Receiver for Windows';
+const description =
+	'Archived copy of Citrix security bulletin CTX251986 (CVE-2019-11634), no longer hosted by Citrix.';
+const articleNumber = 'CTX251986';
+const waybackUrl = 'https://web.archive.org/web/20201112042729/https://support.citrix.com/article/CTX251986';
+
+const changelog = [
+	{ date: '13th May 2019', change: 'Initial publishing' },
+	{ date: '17th May 2019', change: 'Clarified affected version statement' },
+	{ date: '24th May 2019', change: 'Added "Mitigating Factors" section' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={title} description={description} />
+		<meta name="robots" content="noindex" />
+		<style>
+			main { width: 960px; max-width: calc(100% - 2em); }
+			.archive-banner {
+				border-left: 4px solid #b45309;
+				background: #fef3c7;
+				color: #451a03;
+				padding: 0.8em 1em;
+				margin-bottom: 1.5em;
+				font-size: 0.95rem;
+			}
+			.archive-banner a { color: #451a03; text-decoration: underline; }
+			h1 { font-size: 1.7rem; line-height: 1.3; margin-bottom: 0.5em; }
+			.meta {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.4em 1.5em;
+				padding: 0.7em 0;
+				margin-bottom: 1.5em;
+				border-top: 1px solid #ddd;
+				border-bottom: 1px solid #ddd;
+				font-size: 0.9rem;
+			}
+			.severity {
+				background: #b91c1c;
+				color: #fff;
+				padding: 0 0.6em;
+				border-radius: 3px;
+				font-weight: 600;
+			}
+			h2 {
+				font-size: 1.2rem;
+				margin: 1.8em 0 0.5em;
+				padding-bottom: 0.2em;
+				border-bottom: 2px solid #ddd;
+			}
+			ul { padding-left: 1.5em; }
+			table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+			th, td { border: 1px solid #ddd; padding: 0.5em 0.8em; text-align: left; }
+			th { background: #f3f4f6; }
+			.attribution { margin-top: 3em; font-size: 0.85rem; color: #555; }
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<div class="archive-banner" role="note">
+				<strong>Archived copy.</strong> This bulletin is no longer maintained by Citrix. The text below is
+				reproduced from the
+				<a href={waybackUrl} rel="noopener noreferrer">Internet Archive snapshot of 12 November 2020</a>
+				and is provided for reference only. It is not hosted by, or affiliated with, Citrix. Check current
+				vendor guidance before acting on it.
+			</div>
+
+			<article>
+				<h1>{title}</h1>
+
+				<div class="meta">
+					<span><strong>{articleNumber}</strong></span>
+					<span>Security Bulletin</span>
+					<span class="severity">Critical</span>
+					<span>Created: 13 May 2019</span>
+					<span>Modified: 15 Aug 2019</span>
+				</div>
+
+				<h2>Applicable Products</h2>
+				<ul>
+					<li>Receiver for Windows</li>
+					<li>Citrix Workspace App</li>
+				</ul>
+
+				<h2>Description of Problem</h2>
+				<p>
+					A vulnerability has been identified in Citrix Workspace app and Receiver for Windows that could
+					result in local drive access preferences not being enforced allowing an attacker read/write
+					access to the clients local drives which could enable code execution on the client device.
+				</p>
+				<p>This vulnerability has been assigned the following CVE number:</p>
+				<ul>
+					<li>
+						CVE-2019-11634: Remote Code Execution Vulnerability in Citrix Workspace app for Windows prior
+						to version 1904 and Receiver for Windows to LTSR 4.9 CU6 version earlier than 4.9.6001.
+					</li>
+				</ul>
+				<p>
+					This vulnerability affects all versions of Citrix Workspace app for Windows and Receiver for
+					Windows the fix is contained in Citrix Workspace app version 1904 or later and Receiver for
+					Windows to LTSR 4.9 CU6 version 4.9.6001.
+				</p>
+				<p>This vulnerability does not affect Citrix Workspace app and Receiver on any other platforms.</p>
+
+				<h2>Mitigating Factors</h2>
+				<p>
+					Citrix strongly recommends that customers upgrade to the latest Citrix Workspace app for Windows
+					and Receiver for Windows to address this vulnerability. In cases where the upgrade is not
+					immediately possible applying a Client Selective Trust policy via GPO can be used to limit the
+					exploitability of this vulnerability until the upgrade can be completed. The following settings
+					must be set for both x86 and x64 hives and the client system must be rebooted to take effect.
+				</p>
+				<ul>
+					<li>Set all FileSecurityPermission to 0, which means No Access (See CTX133565 for further details)</li>
+				</ul>
+				<p>And</p>
+				<ul>
+					<li>Set InstantiatedSecurityPolicyEditable\default to false (See CTX128792 for further details)</li>
+				</ul>
+				<p>
+					<strong>Note:</strong> Restarting Citrix Workspace app and Receiver is not sufficient to apply
+					the changes, the operating system must be rebooted.
+				</p>
+
+				<h2>What Customers Should Do</h2>
+				<p>
+					A new version of Citrix Workspace app and Receiver for Windows has been released. Citrix strongly
+					recommends that customers upgrade Citrix Workspace app to version 1904 or later and Receiver for
+					Windows to LTSR 4.9 CU6 version 4.9.6001.
+				</p>
+				<p>The new Citrix Workspace app version is available from the following Citrix website location:</p>
+				<p><a href="https://www.citrix.com/downloads/workspace-app/">https://www.citrix.com/downloads/workspace-app/</a></p>
+				<p>The new LTSR version is available from the following Citrix website location:</p>
+				<p>
+					<a href="https://www.citrix.com/downloads/citrix-receiver/windows-ltsr/receiver-for-windows-ltsr-latest.html">
+						https://www.citrix.com/downloads/citrix-receiver/windows-ltsr/receiver-for-windows-ltsr-latest.html
+					</a>
+				</p>
+				<p>
+					Single Sign-on (SSO) could stop working, after applying the security update, for browsers other
+					than Internet Explorer unless explicitly configured. Use the following documentation to ensure
+					proper configuration post fix installation:
+				</p>
+				<p><a href="https://support.citrix.com/article/CTX133982">https://support.citrix.com/article/CTX133982</a></p>
+
+				<h2>Acknowledgements</h2>
+				<p>Citrix thanks Ollie Whitehouse, Richard Warren and Martin Hill of NCC Group for working with us to protect Citrix customers.</p>
+
+				<h2>What Citrix Is Doing</h2>
+				<p>
+					Citrix is notifying customers and channel partners about this potential security issue. This
+					article is also available from the Citrix Knowledge Center at
+					<a href="http://support.citrix.com/">http://support.citrix.com/</a>.
+				</p>
+
+				<h2>Obtaining Support on This Issue</h2>
+				<p>
+					If you require technical assistance with this issue, please contact Citrix Technical Support.
+					Contact details for Citrix Technical Support are available at
+					<a href="https://www.citrix.com/support/open-a-support-case.html">https://www.citrix.com/support/open-a-support-case.html</a>.
+				</p>
+
+				<h2>Reporting Security Vulnerabilities</h2>
+				<p>
+					Citrix welcomes input regarding the security of its products and considers any and all potential
+					vulnerabilities seriously. For guidance on how to report security-related issues to Citrix,
+					please see the following document:
+				</p>
+				<p>CTX081743 – Reporting Security Issues to Citrix</p>
+
+				<h2>Changelog</h2>
+				<table>
+					<thead>
+						<tr><th>Date</th><th>Change</th></tr>
+					</thead>
+					<tbody>
+						{changelog.map((row) => (
+							<tr><td>{row.date}</td><td>{row.change}</td></tr>
+						))}
+					</tbody>
+				</table>
+
+				<p class="attribution">
+					Original content © 1999-2020 Citrix Systems, Inc. All rights reserved. Archived from
+					<a href={waybackUrl} rel="noopener noreferrer">web.archive.org</a>.
+				</p>
+			</article>
+		</main>
+		<Footer />
+	</body>
+</html>
