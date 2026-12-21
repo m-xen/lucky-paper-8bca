@@ -1,100 +1,158 @@
 ---
 import Layout from '../layouts/BlogPost.astro';
+
+const links = [
+	{
+		title: 'Futures Rollover Dates',
+		blurb: 'When contracts roll',
+		href: 'https://futures.aeromir.com/go/c.futures-rollover',
+	},
+	{
+		title: 'VIXperation Dates',
+		blurb: 'VIX expiration calendar',
+		href: 'https://www.macroption.com/vix-expiration-calendar/',
+	},
+	{
+		title: 'US Market Holidays',
+		blurb: 'Stock market holiday schedule',
+		href: 'https://www.nasdaq.com/market-activity/stock-market-holiday-schedule',
+	},
+];
 ---
 
 <Layout
 	title="Trading & Investing"
 	description="Links and tools for trading financial markets"
 	pubDate={new Date('April 24 2025')}
-	updatedDate={new Date('February 18 2026')}
-	heroImage="/trading.jpg">
-	
-	<div class="poweredBy" style="font-family: Arial, Helvetica, sans-serif;">
-	<span style="font-size: 11px;color: #333333;text-decoration: none;">Real Time Economic Calendar & Techincal Analysis provided by <a href="https://www.investing.com/" rel="nofollow" target="_blank" style="font-size: 11px;color: #06529D; font-weight: bold;" class="underline_link">Investing.com</a>.</span>
-	</div>
-	<div class="investingdotcom">
-  		<div class="investingdotcom-widget-news" style="display:inline-flex">
-			<iframe id="news"
-				src="https://sslecal2.investing.com?columns=exc_flags,exc_currency,exc_importance,exc_actual,exc_forecast,exc_previous&features=datepicker,timezone&countries=4,5&calType=day&timeZone=15&lang=1" 
-				width="650" 
-				height="467"
-				frameborder="0" 
-				allowtransparency="true" 
-				marginwidth="0" 
-				marginheight="0">
-			</iframe>
+	updatedDate={new Date('December 21 2026')}
+	heroImage="/trading.jpg"
+>
+	<section class="card">
+		<h2>Markets</h2>
+		<div class="ticker">
+			<div class="tradingview-widget-container">
+				<div class="tradingview-widget-container__widget"></div>
+				<script
+					is:inline
+					type="text/javascript"
+					src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js"
+					async
+				>
+					{
+						"symbols": [
+							{ "proName": "FOREXCOM:SPXUSD", "title": "S&P 500" },
+							{ "proName": "FOREXCOM:NSXUSD", "title": "NASDAQ" },
+							{ "proName": "BLACKBULL:US30", "title": "DOW" },
+							{ "proName": "SPREADEX:FTSE", "title": "FTSE" },
+							{ "proName": "TVC:GOLD", "title": "GOLD" },
+							{ "proName": "NASDAQ:NVDA", "title": "NVDA" }
+						],
+						"colorTheme": "light",
+						"locale": "en",
+						"largeChartUrl": "",
+						"isTransparent": true,
+						"showSymbolLogo": true,
+						"displayMode": "adaptive"
+					}
+				</script>
+			</div>
 		</div>
+		<p class="credit">
+			<a href="https://www.tradingview.com/markets/" rel="noopener nofollow" target="_blank">Ticker tape</a> by TradingView
+		</p>
+	</section>
 
-		<input type="button"
-			id="btn"
-			value="Refresh Now!"/>
+	<section class="card">
+		<h2>Economic Calendar</h2>
+		<iframe
+			id="news"
+			title="Economic calendar"
+			src="https://sslecal2.investing.com?columns=exc_flags,exc_currency,exc_importance,exc_actual,exc_forecast,exc_previous&features=datepicker,timezone&countries=4,5&calType=day&timeZone=15&lang=1"
+			loading="lazy"
+		></iframe>
+		<button type="button" id="refresh">Refresh</button>
+		<p class="credit">
+			Real Time Economic Calendar &amp; Technical Analysis provided by
+			<a href="https://www.investing.com/" rel="nofollow" target="_blank">Investing.com</a>.
+		</p>
+	</section>
 
-		<script>
-			function reload() {
-				document.getElementById('news').src += '';
-				document.getElementById('allnums').src += '';
-				document.getElementById('somenums').src += '';
-				window.location.reload();
-			}
-			btn.onclick = reload;
-		</script>
-	</div>
+	<h2 class="links-heading">Useful links</h2>
+	<ul class="links">
+		{
+			links.map((link) => (
+				<li>
+					<a href={link.href} target="_blank" rel="noopener noreferrer">
+						<h4 class="link-title">{link.title}</h4>
+						<p class="blurb">{link.blurb}</p>
+					</a>
+				</li>
+			))
+		}
+	</ul>
 
-	<!-- TradingView Widget BEGIN -->
-	<div class="tradingview-widget-container">
-	<div class="tradingview-widget-container__widget"></div>
-	<div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/markets/" rel="noopener nofollow" target="_blank"><span class="blue-text">Ticker tape</span></a><span class="trademark"> by TradingView</span></div>
-	<script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
-	{
-	"symbols": [
-		{
-		"proName": "FOREXCOM:SPXUSD",
-		"title": "S&P 500"
-		},
-		{
-		"proName": "FOREXCOM:NSXUSD",
-		"title": "NASDAQ"
-		},
-	    {
-    	"proName": "BLACKBULL:US30",
-    	"title": "DOW"
-    	},
-		{
-    	"proName": "SPREADEX:FTSE",
-    	"title": "FTSE"
-    	},
-		{
-		"proName": "TVC:GOLD",
-		"title": "GOLD"
-		},
-	    {
-    	"proName": "NASDAQ:NVDA",
-    	"title": "NVDA"
-    	}
-	],
-	"colorTheme": "dark",
-	"locale": "en",
-	"largeChartUrl": "",
-	"isTransparent": false,
-	"showSymbolLogo": true,
-	"displayMode": "adaptive"
-	}
+	<script>
+		const frame = document.getElementById('news') as HTMLIFrameElement | null;
+		document.getElementById('refresh')?.addEventListener('click', () => {
+			if (frame) frame.src = frame.src;
+		});
 	</script>
-	</div>
-	<!-- TradingView Widget END -->
-	<div>
-		<p>
-			<a href="https://futures.aeromir.com/go/c.futures-rollover" target="_blank" rel="noopener noreferrer">Futures Rollover Dates</a>
-		</p>
-	</div>
-	<div>
-		<p>
-			<a href="https://www.macroption.com/vix-expiration-calendar/" target="_blank" rel="noopener noreferrer">VIXperation Dates</a>
-		</p>
-	</div>
-	<div>
-		<p>
-			<a href="https://www.nasdaq.com/market-activity/stock-market-holiday-schedule" target="_blank" rel="noopener noreferrer">US Stock Market Holiday Schedule</a>
-		</p>
-	</div>
 </Layout>
+
+<style>
+	.card {
+		margin: 0 0 2rem;
+		padding: 1.2rem 1.2rem 0.8rem;
+		background: #fff;
+		border-radius: 12px;
+		box-shadow: 0 2px 6px rgba(var(--gray), 15%);
+		text-align: center;
+	}
+	.card h2,
+	.links-heading {
+		margin: 0 0 0.8rem;
+		font-size: 1.563em;
+		text-align: center;
+	}
+	.ticker {
+		min-height: 78px;
+	}
+	iframe {
+		display: block;
+		width: 100%;
+		height: 467px;
+		border: 0;
+		border-radius: 8px;
+	}
+	button {
+		margin: 1rem auto 0;
+		padding: 0.4em 1.6em;
+		font: inherit;
+		font-size: 0.9em;
+		color: #fff;
+		background: var(--accent);
+		border: 0;
+		border-radius: 999px;
+		cursor: pointer;
+		transition: 0.2s ease;
+	}
+	button:hover {
+		background: var(--accent-dark);
+		box-shadow: var(--box-shadow);
+	}
+	button:focus-visible {
+		outline: 3px solid rgb(var(--gray-light));
+		outline-offset: 2px;
+	}
+	.credit {
+		margin: 0.6rem 0 0;
+		font-size: 0.7em;
+		line-height: 1.4;
+		color: rgb(var(--gray));
+	}
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 1.5rem;
+		margin: 0 0 1rem;
