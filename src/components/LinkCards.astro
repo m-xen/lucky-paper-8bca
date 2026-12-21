@@ -1,0 +1,92 @@
+---
+interface Link {
+	title: string;
+	blurb?: string;
+	href: string;
+	image?: string;
+}
+interface Props {
+	links: Link[];
+}
+const { links } = Astro.props;
+---
+
+<ul class="link-cards">
+	{
+		links.map((link) => {
+			const external = link.href.startsWith('http');
+			return (
+				<li>
+					<a
+						href={link.href}
+						target={external ? '_blank' : undefined}
+						rel={external ? 'noopener noreferrer' : undefined}
+					>
+						{link.image && <img src={link.image} alt="" />}
+						<h4 class="title">{link.title}</h4>
+						{link.blurb && <p class="blurb">{link.blurb}</p>}
+					</a>
+				</li>
+			);
+		})
+	}
+</ul>
+
+<style>
+	.link-cards {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 2rem;
+		list-style-type: none;
+		margin: 2rem 0 0;
+		padding: 0;
+	}
+	li {
+		width: calc(50% - 1rem);
+		text-align: center;
+	}
+	a {
+		display: block;
+		padding: 1.2rem 1rem;
+		border-radius: 12px;
+		text-decoration: none;
+		background: #fff;
+		box-shadow: 0 2px 6px rgba(var(--gray), 15%);
+		transition: 0.2s ease;
+	}
+	img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 2 / 1;
+		object-fit: cover;
+		margin: -0.2rem 0 0.8rem;
+		border-radius: 12px;
+	}
+	.title {
+		margin: 0;
+		color: rgb(var(--black));
+		line-height: 1;
+		transition: 0.2s ease;
+	}
+	.blurb {
+		margin: 0.4rem 0 0;
+		color: rgb(var(--gray));
+		transition: 0.2s ease;
+	}
+	a:hover {
+		box-shadow: var(--box-shadow);
+	}
+	a:hover .title,
+	a:hover .blurb {
+		color: var(--accent); /* was rgb(var(--accent)), which is invalid */
+	}
+	@media (max-width: 720px) {
+		.link-cards {
+			gap: 0.8rem;
+		}
+		li {
+			width: 100%;
+		}
+	}
+</style>
