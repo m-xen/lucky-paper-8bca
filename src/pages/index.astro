@@ -3,38 +3,116 @@ import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+
+// Add, remove or reorder links here. `image` is optional.
+const links = [
+	{ title: 'Blog', blurb: 'Posts and write-ups', href: '/blog' },
+	{ title: 'Trading & Investing', blurb: 'Notes and playbook', href: '/trading' },
+	{ title: 'CVE-2019-11634', blurb: 'A vulnerability I helped discover', href: '/advisories/ctx251986' },
+	{ title: 'My GitHub Repo', blurb: 'Code and projects', href: 'https://github.com/m-xen' },
+	{ title: 'Folding@home', blurb: 'My donor profile', href: 'https://stats.foldingathome.org/donor/id/612281' },
+	{ title: 'Contact', blurb: 'Get in touch', href: '/blog/contact' },
+];
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<style>
+			main {
+				width: 960px;
+			}
+			.intro {
+				text-align: center;
+			}
+			.hero {
+				display: block;
+				margin: 0 auto 1rem;
+			}
+			ul {
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: center;
+				gap: 2rem;
+				list-style-type: none;
+				margin: 2rem 0 0;
+				padding: 0;
+			}
+			li {
+				width: calc(50% - 1rem);
+				text-align: center;
+			}
+			li a {
+				display: block;
+				padding: 1.2rem 1rem;
+				border-radius: 12px;
+				text-decoration: none;
+				background: #fff;
+				box-shadow: 0 2px 6px rgba(var(--gray), 15%);
+				transition: 0.2s ease;
+			}
+			li img {
+				display: block;
+				width: 100%;
+				aspect-ratio: 2 / 1;
+				object-fit: cover;
+				margin: -0.2rem 0 0.8rem;
+				border-radius: 12px;
+			}
+			.title {
+				margin: 0;
+				color: rgb(var(--black));
+				line-height: 1;
+				transition: 0.2s ease;
+			}
+			.blurb {
+				margin: 0.4rem 0 0;
+				color: rgb(var(--gray));
+				transition: 0.2s ease;
+			}
+			li a:hover {
+				box-shadow: var(--box-shadow);
+			}
+			li a:hover .title,
+			li a:hover .blurb {
+				color: rgb(var(--accent));
+			}
+			@media (max-width: 720px) {
+				ul {
+					gap: 0.8rem;
+				}
+				li {
+					width: 100%;
+				}
+			}
+		</style>
 	</head>
 	<body>
 		<Header />
 		<main>
-			<img src="/spaceman.jpg" alt="Astro-naut" />
-			<p>
-				www[.]domainone[.]uk is my collection of notes & links. 
-			</p>
-			<p>
-				<a href="https://github.com/m-xen" target="_blank" rel="noopener noreferrer">My GitHub Repo</a>
-			</p>
-			<p>
-				<a href="/advisories/ctx251986">CVE-2019-11634 a vulnerability I helped discover</a>
-			</p>
-			<p>
-				<a href="https://stats.foldingathome.org/donor/id/612281" target="_blank" rel="noopener noreferrer">My Folding@home donor profile</a>
-			</p>
-			<p>
-				<a href="/blog">Blog</a>
-			</p>
-			<p>
-				<a href="/trading">Trading & Investing</a>
-			</p>
-			<p>
-				<a href="/blog/contact">Contact</a>
-			</p>
+			<img class="hero" src="/spaceman.jpg" alt="Astro-naut" />
+			<p class="intro">www[.]domainone[.]uk is my collection of notes &amp; links.</p>
+			<ul>
+				{
+					links.map((link) => {
+						const external = link.href.startsWith('http');
+						return (
+							<li>
+								<a
+									href={link.href}
+									target={external ? '_blank' : undefined}
+									rel={external ? 'noopener noreferrer' : undefined}
+								>
+									{link.image && <img src={link.image} alt="" />}
+									<h4 class="title">{link.title}</h4>
+									<p class="blurb">{link.blurb}</p>
+								</a>
+							</li>
+						);
+					})
+				}
+			</ul>
 		</main>
 		<Footer />
 	</body>
