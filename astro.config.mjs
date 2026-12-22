@@ -12,9 +12,5 @@ export default defineConfig({
   redirects: {
 		'/blog/contact': '/contact',
 	},
-  adapter: cloudflare({
-    platformProxy: {
-      enabled: true,
-    },
-  }),
+  adapter: cloudflare(),
 });
