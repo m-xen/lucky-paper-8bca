@@ -6,8 +6,6 @@ updatedDate: "Dec 22 2026"
 heroImage: "/towers.jpg"
 ---
 
-## Home IT Setup
-
 ### Server:
 * Intel® Xeon® E5-2650 v4 14nm 12 core
 * 32.0 GiB
