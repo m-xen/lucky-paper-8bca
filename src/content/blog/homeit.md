@@ -2,7 +2,7 @@
 title: "Home IT"
 description: "My home IT setup"
 pubDate: "Apr 25 2025"
-updatedDate: "Dec 18 2025"
+updatedDate: "Dec 22 2026"
 heroImage: "/towers.jpg"
 ---
 
@@ -40,5 +40,3 @@ Security & Monitoring:
 * Shodan (https://www.shodan.io)
 * Snyk (https://snyk.io)
 * Datadog (https://www.datadoghq.com)
-
-[home](/)
