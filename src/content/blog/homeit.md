@@ -24,7 +24,6 @@ Containers:
 * Folding at home (https://foldingathome.org/start-folding/)
 * Immich (https://immich.app/docs/install/docker-compose/)
 * Cloudflared (https://hub.docker.com/r/cloudflare/cloudflared)
-* Chrony (https://github.com/dockur/chrony)
 
 Network Infrastructure:
 * ASUS ZenWifi Mesh (https://www.asus.com/uk/content/zenwifi/)
@@ -35,8 +34,11 @@ Website:
 * Cloudflare Pages (https://pages.cloudflare.com/)
 * GitHub (https://github.com/m-xen/lucky-paper-8bca)
 
+Email
+* Zoho Mail (https://www.zoho.com/mail/)
+
 Security & Monitoring:
 * RunZero (https://www.runzero.com)
 * Shodan (https://www.shodan.io)
 * Snyk (https://snyk.io)
-* Datadog (https://www.datadoghq.com)
+* Github Dependabot (https://github.com/dependabot)
