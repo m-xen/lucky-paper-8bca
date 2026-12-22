@@ -1,0 +1,40 @@
+---
+import Layout from '../layouts/BlogPost.astro';
+import LinkCards from '../components/LinkCards.astro';
+
+const links = [
+	{
+		title: 'Email',
+		blurb: 'www@domainone.uk',
+		href: 'mailto:www@domainone.uk?subject=Hello%20from%20the%20www',
+	},
+	{
+		title: 'X Social Media',
+		blurb: '@mm4698534199',
+		href: 'https://x.com/mm4698534199',
+	},
+	{
+		title: 'Home',
+		blurb: 'Back to the front page',
+		href: '/',
+	},
+];
+---
+
+<Layout
+	title="Contact"
+	description="Contact me"
+	pubDate={new Date('April 25 2025')}
+	updatedDate={new Date('December 22 2026')}
+	heroImage="/nerd.jpg"
+>
+	<p class="intro">Get in touch using any of the links below.</p>
+	<LinkCards links={links} />
+</Layout>
+
+<style>
+	.intro {
+		margin: 0;
+		text-align: center;
+	}
+</style>
