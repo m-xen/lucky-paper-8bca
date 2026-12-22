@@ -45,14 +45,13 @@ import { SITE_TITLE } from '../consts';
 	header {
 		margin: 0;
 		padding: 0 1em;
-		background: linear-gradient(var(--gray-dark)) no-repeat;
+		background: #000;
 		box-shadow: 0 2px 8px rgba(var(--black), 5%);
 	}
 	h2 {
 		margin: 0;
 		font-size: 1em;
 	}
-
 	h2 a,
 	h2 a.active {
 		text-decoration: none;
@@ -64,13 +63,17 @@ import { SITE_TITLE } from '../consts';
 	}
 	nav a {
 		padding: 1em 0.5em;
-		color: var(--black);
+		color: #fff; /* also colours the social icons, which use currentColor */
 		border-bottom: 4px solid transparent;
 		text-decoration: none;
+		transition: color 0.2s ease;
+	}
+	nav a:hover {
+		color: rgb(var(--gray-light));
 	}
 	nav a.active {
 		text-decoration: none;
-		border-bottom-color: var(--accent);
+		border-bottom-color: #fff;
 	}
 	.social-links,
 	.social-links a {
