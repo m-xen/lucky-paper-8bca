@@ -61,11 +61,30 @@ const changelog = [
 			th, td { border: 1px solid #ddd; padding: 0.5em 0.8em; text-align: left; }
 			th { background: #f3f4f6; }
 			.attribution { margin-top: 3em; font-size: 0.85rem; color: #555; }
+			.back { margin: 0 0 1em; }
+			.back-bottom { margin: 2em 0 0; }
+			.back a {
+				display: inline-block;
+				padding: 0.35em 1em;
+				color: rgb(var(--black));
+				background: #fff;
+				border-radius: 999px;
+				box-shadow: 0 2px 6px rgba(var(--gray), 15%);
+				text-decoration: none;
+				transition: 0.2s ease;
+			}
+			.back a:hover {
+				color: var(--accent);
+				box-shadow: var(--box-shadow);
+			}
 		</style>
 	</head>
 	<body>
 		<Header />
 		<main>
+			<div class="back">
+				<a href="/">← Back to home</a>
+			</div>
 			<div class="archive-banner" role="note">
 				<strong>Archived copy.</strong> This bulletin is no longer maintained by Citrix. The text below is
 				reproduced from the
@@ -194,6 +213,9 @@ const changelog = [
 					<a href={waybackUrl} rel="noopener noreferrer">web.archive.org</a>.
 				</p>
 			</article>
+			<div class="back back-bottom">
+				<a href="/">← Back to home</a>
+			</div>
 		</main>
 		<Footer />
 	</body>
