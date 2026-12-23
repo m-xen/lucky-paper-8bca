@@ -5,9 +5,12 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 
-type Props = CollectionEntry<'blog'>['data'];
+type Props = CollectionEntry<'blog'>['data'] & {
+	backLink?: { href: string; label: string };
+};
 
-const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, backLink } = Astro.props;
+
 ---
 
 <html lang="en">
@@ -51,6 +54,29 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 			.last-updated-on {
 				font-style: italic;
 			}
+			.back {
+				width: 720px;
+				max-width: calc(100% - 2em);
+				margin: 0 auto;
+				padding: 0.5em 1em 0;
+			}
+			.back-bottom {
+				padding: 1.5em 0 0;
+			}
+			.back a {
+				display: inline-block;
+				padding: 0.35em 1em;
+				color: rgb(var(--black));
+				background: #fff;
+				border-radius: 999px;
+				box-shadow: 0 2px 6px rgba(var(--gray), 15%);
+				text-decoration: none;
+				transition: 0.2s ease;
+			}
+			.back a:hover {
+				color: var(--accent);
+				box-shadow: var(--box-shadow);
+			}
 		</style>
 	</head>
 
@@ -58,6 +84,13 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 		<Header />
 		<main>
 			<article>
+				{
+					backLink && (
+						<div class="back">
+							<a href={backLink.href}>← {backLink.label}</a>
+						</div>
+					)
+				}
 				<div class="hero-image">
 					{heroImage && <img width={255} height={128} src={heroImage} alt="" />}
 				</div>
@@ -77,6 +110,14 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 						<hr />
 					</div>
 					<slot />
+					<slot />
+					{
+						backLink && (
+							<div class="back back-bottom">
+								<a href={backLink.href}>← {backLink.label}</a>
+							</div>
+						)
+					}
 				</div>
 			</article>
 		</main>
