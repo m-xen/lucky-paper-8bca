@@ -6,14 +6,12 @@ updatedDate: "Dec 24 2026"
 heroImage: "/help_key_F1.jpg"
 ---
 
-## Valid on Windows 11
-
 - **SID list:** `HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\ProfileList`
 - **AppLocker:** `HKLM\Software\Policies\Microsoft\Windows\SrpV2`
-- **UAC:**
-  - `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\EnableLUA`
-  - `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\ConsentPromptBehaviorAdmin`
-  - `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\PromptOnSecureDesktop`
+- **UAC:** `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\` → 
+  - `EnableLUA`
+  - `ConsentPromptBehaviorAdmin`
+  - `PromptOnSecureDesktop`
 - **Group Policy loopback:** `HKLM\SOFTWARE\Policies\Microsoft\Windows\System` → `UserPolicyMode` (Replace = 2, Merge = 1)
 - **Group Policy debugging:** `HKLM\Software\Microsoft\Windows NT\CurrentVersion\Diagnostics` → `GPSvcDebugLevel` = `dword:00030002`
 - **Group Policy Software Installation (legacy):** `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Group Policy\AppMgmt`
